@@ -76,7 +76,7 @@ function gamePage(id) {
 function render() {
   const route = location.hash;
   let body;
-  document.title = data.settings.name + ' · Chơi vui, khám phá điều hay';
+  document.title = 'TH Game – Game Sudoku, Cờ, Ôn thi bằng lái & Văn phòng AI';
   try {
     if (route.startsWith('#/game/')) body = gamePage(decodeURIComponent(route.slice(7)));
     else if (route.startsWith('#/page/')) {
