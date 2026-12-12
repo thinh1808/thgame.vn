@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Văn phòng AI của TH Game: dựng một đội nhân viên AI theo vai trò cho shop online, indie dev và doanh nghiệp nhỏ. Đội làm việc lặp lại, bạn duyệt việc quan trọng.">
+<meta name="theme-color" content="#071D2D">
+<meta property="og:title" content="Văn phòng AI · TH Game">
+<meta property="og:description" content="Một đội nhân viên AI làm việc theo vai trò và theo luật của bạn. Đội làm việc lặp lại, bạn giữ quyền quyết định.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thgame.vn/van-phong-ai/">
+<title>Văn phòng AI · TH Game</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../theme.css">
+<style>
+.ai-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:48px 56px}
+.ai-hero h1{font-size:clamp(38px,4.4vw,60px);line-height:1.2;letter-spacing:-2px;font-weight:800;margin:18px 0 20px;max-width:620px}
+.ai-hero p{font-size:14px;max-width:520px}
+.ai-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:26px}
+.ai-board{position:relative;background:var(--ocean,#071D2D);color:#D8F4F4;border-radius:28px;padding:26px;box-shadow:0 24px 50px rgb(7 29 45 / 18%)}
+.ai-board h2{color:#fff;font-size:15px;letter-spacing:0;margin:0 0 16px}
+.ai-board ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ai-board li{display:flex;align-items:center;gap:12px;background:rgb(255 255 255 / 6%);border:1px solid rgb(255 255 255 / 10%);border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.6}
+.ai-board li b{display:block;color:#fff;font-size:13px;font-weight:600}
+.ai-dot{width:34px;height:34px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#0B3C55;color:var(--aqua,#42D3D7)}
+.ai-board small{display:block;margin-top:14px;font-size:10px;color:#9CC3CC;line-height:1.7}
+.ai-section{padding-block:56px;border-top:1px solid var(--line)}
+.ai-section>header{max-width:640px;margin-bottom:30px}
+.ai-section h2{font-size:32px;margin:10px 0 12px}
+.ai-section header p{font-size:13px;margin:0}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ai-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.ai-card .ai-dot{background:var(--mint,#DDF5F3);color:var(--green)}
+.ai-card h3{font-size:17px;letter-spacing:-.3px;margin:14px 0 8px}
+.ai-card p{font-size:12px;line-height:1.85;margin:0}
+.ai-rules{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ai-rule{display:flex;gap:14px;align-items:flex-start;background:var(--mint,#DDF5F3);border-radius:18px;padding:20px}
+.ai-rule strong{display:block;font-size:14px;margin-bottom:4px}
+.ai-rule p{font-size:12px;line-height:1.8;margin:0}
+.ai-rule>span{font-size:22px;color:var(--green);line-height:1.2;width:28px;flex-shrink:0;text-align:center}
+.ai-steps{counter-reset:step;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.ai-steps li{counter-increment:step;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.ai-steps li:before{content:counter(step,decimal-leading-zero);display:block;font-size:11px;letter-spacing:1.4px;color:var(--aqua,#42D3D7);font-weight:700;margin-bottom:10px}
+.ai-steps strong{display:block;font-size:14px;margin-bottom:6px}
+.ai-steps p{font-size:11.5px;line-height:1.8;margin:0}
+.ai-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ai-need div{border:1px dashed #A9C7D3;border-radius:18px;padding:20px;background:rgb(255 255 255 / 60%)}
+.ai-need strong{display:block;font-size:14px;margin-bottom:6px}
+.ai-need p{font-size:12px;line-height:1.8;margin:0}
+.ai-faq{display:grid;gap:12px;max-width:820px}
+.ai-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.ai-faq summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.ai-faq summary::-webkit-details-marker{display:none}
+.ai-faq summary:after{content:'+';color:var(--green);font-size:18px;line-height:1}
+.ai-faq details[open] summary:after{content:'−'}
+.ai-faq p{font-size:12.5px;line-height:1.9;margin:12px 0 0}
+.ai-cta{margin-block:20px 70px;background:linear-gradient(120deg,#071D2D,#0B3C55 60%,#07556B);color:#D8F4F4;border-radius:28px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.ai-cta h2{color:#fff;font-size:30px;margin:8px 0}
+.ai-cta p{color:#B9DCE2;font-size:13px;margin:0;max-width:520px}
+.ai-cta .button{background:var(--aqua,#42D3D7);color:#062231}
+.ai-cta .button:hover{background:#6FE0E3}
+.ai-note{font-size:11px;color:var(--muted);margin-top:16px}
+@media(max-width:1050px){.ai-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.ai-hero{grid-template-columns:1fr;gap:30px;padding-block:30px 40px}.ai-grid,.ai-need{grid-template-columns:1fr 1fr}.ai-rules{grid-template-columns:1fr}}
+@media(max-width:560px){.ai-grid,.ai-need,.ai-steps{grid-template-columns:1fr}.ai-section{padding-block:40px}.ai-section h2{font-size:26px}.ai-cta{padding:28px 22px}.ai-cta h2{font-size:24px}.ai-hero h1{font-size:36px;letter-spacing:-1.2px}}
+</style>
+</head>
+<body>
+<div class="top-note">Một góc nhỏ cho những trí tò mò lớn. <span aria-hidden="true">✦</span></div>
+<header class="wrap">
+  <a class="brand" href="../"><img class="brand-logo" src="../assets/th-game-logo-v2.png" alt="TH Game — Chơi vui, khơi trí sáng tạo" width="260" height="104"></a>
+  <nav aria-label="Menu chính"><a href="../#games">Khám phá game</a><a href="../#/page/about">Về TH Game</a><a href="./" aria-current="page">Văn phòng AI</a></nav>
+  <a class="header-cta" href="#lien-he">Nhận tư vấn <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <section class="ai-hero wrap">
+    <div>
+      <span class="eyebrow">DÀNH CHO SHOP ONLINE, INDIE DEV &amp; DOANH NGHIỆP NHỎ</span>
+      <h1>Văn phòng AI cho người làm một mình<span class="orange-text">.</span></h1>
+      <p>Mình dựng cho bạn một đội nhân viên AI, mỗi "nhân viên" lo một việc và làm theo luật bạn đặt ra. Việc lặp lại như viết bài, dựng video ngắn, soạn tin chào hàng hay làm báo cáo, đội lo. Việc quan trọng như tiêu tiền hay nhắn cho người lạ thì chờ bạn duyệt.</p>
+      <div class="ai-actions"><a class="button" href="#lien-he">Nhắn để được tư vấn <span aria-hidden="true">↗</span></a><a class="quiet-link" href="#cach-lam">Xem cách làm việc <span aria-hidden="true">→</span></a></div>
+    </div>
+    <aside class="ai-board" aria-label="Đội AI đang vận hành TH Game">
+      <h2>Đội AI đang vận hành chính TH Game</h2>
+      <ol>
+        <li><span class="ai-dot" aria-hidden="true">◎</span><span><b>Điều phối</b>Giữ mục tiêu, lịch làm việc, luật an toàn và gộp báo cáo tuần.</span></li>
+        <li><span class="ai-dot" aria-hidden="true">✦</span><span><b>Sáng tạo &amp; Nội dung</b>Lên ý tưởng, viết kịch bản, dựng video ngắn cho các kênh.</span></li>
+        <li><span class="ai-dot" aria-hidden="true">↗</span><span><b>Tăng trưởng</b>Tìm cộng đồng đúng tệp, soạn tin hợp tác, tối ưu trang Store.</span></li>
+        <li><span class="ai-dot" aria-hidden="true">✳</span><span><b>Sản phẩm &amp; Doanh thu</b>Canh chính sách, đo số liệu, tìm chỗ rò doanh thu trong app.</span></li>
+      </ol>
+      <small>Đây là cách TH Game đang làm việc mỗi ngày. Đội AI chuẩn bị và làm việc lặp lại; người chủ vẫn quyết định những việc quan trọng.</small>
+    </aside>
+  </section>
+
+  <section class="ai-section wrap">
+    <header><span class="eyebrow">ĐỘI AI LÀM ĐƯỢC GÌ</span><h2>Những việc lặp lại, giao cho đội</h2><p>Mỗi văn phòng được thiết kế riêng theo công việc của bạn. Đây là những việc thường gặp nhất.</p></header>
+    <div class="ai-grid">
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">✎</span><h3>Nội dung &amp; video ngắn</h3><p>Lên ý tưởng theo lịch, viết caption cho từng nền tảng, dựng video ngắn từ hình ảnh và clip thật của bạn.</p></article>
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">◷</span><h3>Đăng bài theo lịch</h3><p>Đăng hoặc hẹn giờ đăng lên kênh của bạn theo lịch đã thống nhất, có kiểm tra đúng tài khoản trước khi đăng.</p></article>
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">✉</span><h3>Tìm khách &amp; soạn chào hàng</h3><p>Lập danh sách đối tác từ thông tin công khai và soạn tin chào hàng riêng cho từng nơi. Bạn duyệt rồi mới gửi.</p></article>
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">▤</span><h3>Báo cáo tuần</h3><p>Gộp số liệu bạn cung cấp thành báo cáo ngắn: điều gì đang tốt, điều gì cần cắt, việc nào bạn cần làm.</p></article>
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">✓</span><h3>Kiểm định chất lượng</h3><p>Mỗi video, bài đăng đều qua bước kiểm tra kỹ thuật và một vòng chấm độc lập. Không đạt thì không đăng.</p></article>
+      <article class="ai-card"><span class="ai-dot" aria-hidden="true">⌘</span><h3>Việc riêng của bạn</h3><p>Chăm sóc trang bán hàng, trả lời câu hỏi thường gặp, soạn tài liệu nội bộ… Mình tư vấn việc nào hợp để giao cho AI.</p></article>
+    </div>
+  </section>
+
+  <section class="ai-section wrap">
+    <header><span class="eyebrow">LUẬT AN TOÀN CÓ SẴN</span><h2>AI làm nhanh, nhưng không tự ý</h2><p>Mọi văn phòng đều có sẵn những luật này. Bạn có thể siết chặt hơn, không nới lỏng.</p></header>
+    <div class="ai-rules">
+      <div class="ai-rule"><span aria-hidden="true">⊘</span><div><strong>Không tự tiêu tiền</strong><p>Chạy quảng cáo, đổi giá, thanh toán: chỉ làm khi bạn ra lệnh cho từng việc.</p></div></div>
+      <div class="ai-rule"><span aria-hidden="true">✉</span><div><strong>Không nhắn tin hàng loạt</strong><p>Không spam, không seeding giả, không review giả. Tin gửi người ngoài phải qua bạn duyệt.</p></div></div>
+      <div class="ai-rule"><span aria-hidden="true">✓</span><div><strong>Kiểm định trước khi đăng</strong><p>Thà trống một ngày còn hơn đăng một bài dở. Bài không đạt chuẩn sẽ bị loại.</p></div></div>
+      <div class="ai-rule"><span aria-hidden="true">⌂</span><div><strong>Dữ liệu ở tài khoản của bạn</strong><p>Đội chạy trên tài khoản AI và các kênh của chính bạn. Bạn giữ toàn quyền.</p></div></div>
+    </div>
+  </section>
+
+  <section class="ai-section wrap" id="cach-lam">
+    <header><span class="eyebrow">CÁCH LÀM VIỆC</span><h2>Từ trao đổi tới khi đội chạy đều</h2></header>
+    <ol class="ai-steps">
+      <li><strong>Trao đổi nhu cầu</strong><p>Bạn kể việc đang làm, việc tốn thời gian nhất và mục tiêu.</p></li>
+      <li><strong>Thiết kế đội &amp; luật</strong><p>Mình đề xuất đội gồm những vai trò nào, làm gì, việc nào phải chờ bạn duyệt.</p></li>
+      <li><strong>Dựng trên tài khoản của bạn</strong><p>Cài đặt các vai trò, lịch làm việc và kết nối kênh của bạn.</p></li>
+      <li><strong>Chạy thử 1 tuần</strong><p>Đội chạy thật, bạn xem kết quả, mình chỉnh lại cho đúng ý.</p></li>
+      <li><strong>Bàn giao &amp; duy trì</strong><p>Bạn nhận hướng dẫn sử dụng. Có thể chọn gói duy trì để mình cập nhật định kỳ.</p></li>
+    </ol>
+  </section>
+
+  <section class="ai-section wrap">
+    <header><span class="eyebrow">BẠN CẦN CHUẨN BỊ</span><h2>Ba thứ trước khi bắt đầu</h2></header>
+    <div class="ai-need">
+      <div><strong>Tài khoản AI trả phí của bạn</strong><p>Đội chạy trên tài khoản của bạn. Chi phí dùng AI bạn trả trực tiếp cho nhà cung cấp, tách riêng với phí dịch vụ.</p></div>
+      <div><strong>Một máy tính có Chrome</strong><p>Dùng cho các việc cần trình duyệt như đăng bài lên kênh. Máy cấu hình thường là đủ.</p></div>
+      <div><strong>Khoảng 15–30 phút mỗi tuần</strong><p>Để xem báo cáo và duyệt những việc quan trọng. Đội vẫn cần người chủ quyết định.</p></div>
+    </div>
+  </section>
+
+  <section class="ai-section wrap">
+    <header><span class="eyebrow">CÂU HỎI THƯỜNG GẶP</span><h2>Nói thật trước khi bắt đầu</h2></header>
+    <div class="ai-faq">
+      <details><summary>Đội AI có thay hoàn toàn nhân viên được không?</summary><p>Không. Đội AI làm tốt những việc lặp lại và có quy trình rõ. Việc cần phán đoán, quan hệ với khách hay quyết định về tiền vẫn là của bạn. Mình sẽ nói thẳng việc nào không nên giao cho AI.</p></details>
+      <details><summary>Có cam kết tăng doanh thu không?</summary><p>Không. Đội AI giúp bạn làm đều tay và tiết kiệm thời gian, nhưng kết quả kinh doanh còn phụ thuộc sản phẩm, thị trường và nhiều yếu tố khác. Mình không hứa con số.</p></details>
+      <details><summary>Chi phí bao nhiêu?</summary><p>Tùy số vai trò và mức độ việc. Thường gồm phí dựng ban đầu và gói duy trì hằng tháng nếu bạn cần. Chi phí dùng AI bạn trả riêng cho nhà cung cấp. Nhắn mình để được báo giá theo đúng nhu cầu.</p></details>
+      <details><summary>Dữ liệu và tài khoản của tôi có an toàn không?</summary><p>Đội chạy trên tài khoản của chính bạn. Mình không cần và không giữ mật khẩu của bạn; các bước đăng nhập do bạn tự làm.</p></details>
+      <details><summary>Đội AI dùng công cụ nào?</summary><p>Đội được dựng trên các công cụ AI thương mại có sẵn trên thị trường. TH Game không phải đối tác chính thức của nhà cung cấp AI nào.</p></details>
+    </div>
+  </section>
+
+  <section class="ai-cta wrap" id="lien-he">
+    <div><span class="eyebrow">BẮT ĐẦU BẰNG MỘT CUỘC TRÒ CHUYỆN</span><h2>Bạn đang tốn thời gian vào việc gì nhất?</h2><p>Gửi mình vài dòng về công việc của bạn. Mình sẽ trả lời việc nào giao được cho đội AI, việc nào không.</p></div>
+    <a class="button" href="mailto:support@thgame.vn?subject=T%C6%B0%20v%E1%BA%A5n%20V%C4%83n%20ph%C3%B2ng%20AI">Gửi email tư vấn <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer><div class="footer-top wrap"><div><a class="brand" href="../"><img class="brand-logo" src="../assets/th-game-logo-v2.png" alt="TH Game" width="260" height="104"></a><p>Từ niềm vui chơi, khơi mở những điều hay.</p></div><div class="footer-links"><a href="../#games">Khám phá game</a><a href="../#/page/about">Về TH Game</a><a href="./">Văn phòng AI</a><a href="mailto:support@thgame.vn">Liên hệ <span aria-hidden="true">↗</span></a></div></div><div class="footer-bottom wrap"><span>© <span id="year">2026</span> TH Game. Một góc sáng tạo cá nhân.</span><a href="../">thgame.vn</a></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
