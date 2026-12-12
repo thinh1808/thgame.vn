@@ -26,6 +26,7 @@ for(const game of data.games.filter(g=>g.published)){
   await writeFile(`${directory}/private/index.html`,`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../private.html"><title>Chính sách quyền riêng tư · ${e(game.title)}</title></head><body><p>Đang mở <a href="../private.html">chính sách quyền riêng tư của ${e(game.title)}</a>…</p></body></html>`);
 }
 await cp('game-pages','dist',{recursive:true});
+await cp('static-pages','dist',{recursive:true});
 console.log('Website packaged into dist/');
 
 import fs from 'node:fs';

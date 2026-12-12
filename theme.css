@@ -655,3 +655,22 @@ select:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Văn phòng AI teaser on the home page: light card above the dark family note. */
+.family-note.ai-office-note {
+  margin-bottom: 18px;
+  background:
+    radial-gradient(circle at 90% 20%, rgb(66 211 215 / 18%), transparent 15rem),
+    #FFFFFF;
+  border: 1px solid #D7E7ED;
+  box-shadow: 0 14px 35px rgb(7 29 45 / 7%);
+}
+.ai-office-note .family-icon { color: var(--aqua); }
+.ai-office-note .eyebrow { color: var(--green); }
+.ai-office-note h2 { color: var(--ink); }
+.ai-office-note p { color: var(--muted); }
+.ai-office-note > .round-arrow { background: var(--ocean); color: #E3F8F5; }
+.ai-office-note .stretched-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.ai-office-note .stretched-link:focus-visible { outline: none; }
+.ai-office-note:has(.stretched-link:focus-visible) { outline: 3px solid var(--green); outline-offset: 4px; }
+.ai-office-note:hover h2 { color: var(--green); }
