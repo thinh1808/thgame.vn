@@ -674,3 +674,34 @@ select:focus {
 .ai-office-note .stretched-link:focus-visible { outline: none; }
 .ai-office-note:has(.stretched-link:focus-visible) { outline: 3px solid var(--green); outline-offset: 4px; }
 .ai-office-note:hover h2 { color: var(--green); }
+
+/* Mobile menu: keep every label on one line; wrap whole items, never words. */
+@media (max-width: 760px) {
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 22px;
+  }
+  header nav > a,
+  header nav .dropdown summary {
+    white-space: nowrap;
+  }
+}
+/* Small phones: four items become a tidy 2×2 grid, whatever the text size. */
+@media (max-width: 480px) {
+  header nav:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    justify-items: center;
+  }
+  header nav:has(> :nth-child(4)) > a,
+  header nav:has(> :nth-child(4)) .dropdown summary {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 380px) {
+  header nav:not(:has(> :nth-child(4))) {
+    gap: 2px 14px;
+  }
+}
