@@ -78,7 +78,7 @@ export function homeHead(data, games) {
 }
 
 // Nội dung tĩnh trong #app. app.js thay thế khi chạy, bot không chạy JS vẫn đọc được.
-export function homeStatic(data, games) {
+export function homeStatic(data, games, guides = []) {
   const about = data.pages.find(p => p.id === 'about' && p.published);
   const items = games.map(g => {
     const play = playURL(g.android, `home-${g.id}`);
@@ -86,6 +86,7 @@ export function homeStatic(data, games) {
   }).join('');
   return `<main class="wrap seo-static"><h1>TH Game – game học tập, giải đố và ôn thi bằng lái</h1><p>${e(data.settings.description)}</p>`
     + `<h2>Các game của TH Game</h2><ul>${items}</ul>`
+    + (guides.length ? `<h2>Hướng dẫn</h2><ul>${guides.map(g => `<li><a href="./${e(g.slug)}/">${e(g.title)}</a></li>`).join('')}</ul>` : '')
     + `<h2>Văn phòng AI</h2><p>TH Game dựng đội nhân viên AI theo vai trò cho shop online, indie dev và doanh nghiệp nhỏ: viết bài, dựng video ngắn, soạn chào hàng, báo cáo tuần. Việc quan trọng vẫn chờ chủ duyệt. <a href="./van-phong-ai/">Tìm hiểu Văn phòng AI</a>.</p>`
     + (about ? `<h2>${e(about.title)}</h2><p>${e(firstParagraph(about.body))}</p>` : '')
     + `<p>Liên hệ: <a href="mailto:support@thgame.vn">support@thgame.vn</a> · <a href="${PLAY_DEVELOPER}" rel="noopener">TH-GAME trên Google Play</a></p></main>`;
@@ -114,6 +115,6 @@ export const robotsTxt = () => {
 
 export const sitemapXml = urls => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${e(u)}</loc></url>`).join('\n')}\n</urlset>\n`;
 
-export function llmsTxt(data, games) {
-  return `# TH Game (thgame.vn)\n\n> TH Game (nhà phát triển TH-GAME trên Google Play) làm game và app Android miễn phí bằng tiếng Việt: game giải đố, cờ, game học cho bé và app ôn thi bằng lái. TH Game cũng cung cấp dịch vụ dựng "Văn phòng AI" (đội nhân viên AI theo vai trò).\n\n## Game và app\n\n${games.map(g => `- [${g.title}](${SITE}/${g.id}/): ${g.category || 'Game'}. ${firstParagraph(g.description)} Tải: ${safeURL(g.android) || PLAY_DEVELOPER}`).join('\n')}\n\n## Dịch vụ\n\n- [Văn phòng AI](${SITE}/van-phong-ai/): dựng đội nhân viên AI cho shop online, indie dev và doanh nghiệp nhỏ. Đội làm việc lặp lại (nội dung, video ngắn, chào hàng, báo cáo); chủ duyệt việc quan trọng. Không hứa doanh thu.\n\n## Liên hệ\n\n- Email: support@thgame.vn\n- Google Play: ${PLAY_DEVELOPER}\n`;
+export function llmsTxt(data, games, guides = []) {
+  return `# TH Game (thgame.vn)\n\n> TH Game (nhà phát triển TH-GAME trên Google Play) làm game và app Android miễn phí bằng tiếng Việt: game giải đố, cờ, game học cho bé và app ôn thi bằng lái. TH Game cũng cung cấp dịch vụ dựng "Văn phòng AI" (đội nhân viên AI theo vai trò).\n\n## Game và app\n\n${games.map(g => `- [${g.title}](${SITE}/${g.id}/): ${g.category || 'Game'}. ${firstParagraph(g.description)} Tải: ${safeURL(g.android) || PLAY_DEVELOPER}`).join('\n')}\n\n## Dịch vụ\n\n- [Văn phòng AI](${SITE}/van-phong-ai/): dựng đội nhân viên AI cho shop online, indie dev và doanh nghiệp nhỏ. Đội làm việc lặp lại (nội dung, video ngắn, chào hàng, báo cáo); chủ duyệt việc quan trọng. Không hứa doanh thu.${guides.length ? `\n\n## Hướng dẫn\n\n${guides.map(g => `- [${g.title}](${SITE}/${g.slug}/)`).join('\n')}` : ''}\n\n## Liên hệ\n\n- Email: support@thgame.vn\n- Google Play: ${PLAY_DEVELOPER}\n`;
 }

@@ -33,9 +33,15 @@ await cp('static-pages','dist',{recursive:true});
 
 // SEO / GEO: trang chủ có nội dung tĩnh, canonical, schema, robots.txt, sitemap.xml, llms.txt
 const published=data.games.filter(g=>g.published);
+const guides=[];
+for(const d of (await (await import('node:fs/promises')).readdir('static-pages',{withFileTypes:true}))){
+  if(!d.isDirectory()||d.name==='van-phong-ai') continue;
+  const t=(await readFile(`static-pages/${d.name}/index.html`,'utf8')).match(/<title>(.*?)(?: · TH Game)?<\/title>/s);
+  if(t) guides.push({slug:d.name,title:t[1].replace(/&amp;/g,'&').trim()});
+}
 const indexHTML=(await readFile('index.html','utf8'))
   .replace('</head>',`${homeHead(data,published)}</head>`)
-  .replace(/<div id="app">[\s\S]*?<\/div>/,`<div id="app">${homeStatic(data,published)}</div>`);
+  .replace(/<div id="app">[\s\S]*?<\/div>/,`<div id="app">${homeStatic(data,published,guides)}</div>`);
 await writeFile('dist/index.html',indexHTML);
 const vpa='dist/van-phong-ai/index.html';
 await writeFile(vpa,vanPhongAiHead(await readFile(vpa,'utf8'),data));
@@ -43,7 +49,7 @@ await writeFile('dist/robots.txt',robotsTxt());
 const {readdir}=await import('node:fs/promises');
 const staticPages=(await readdir('static-pages',{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>`${SITE}/${d.name}/`);
 await writeFile('dist/sitemap.xml',sitemapXml([`${SITE}/`,...staticPages,...published.map(g=>`${SITE}/${g.id}/`)]));
-await writeFile('dist/llms.txt',llmsTxt(data,published));
+await writeFile('dist/llms.txt',llmsTxt(data,published,guides));
 console.log('Website packaged into dist/');
 
 import fs from 'node:fs';
